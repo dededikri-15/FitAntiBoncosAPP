@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and fitness goals",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "age": { "type": "number" },
+        "height": { "type": "number" },
+        "weight": { "type": "number" },
+        "goal": { "type": "string", "enum": ["diet", "bulking", "maintenance", "healthy"] },
+        "activity": { "type": "string", "enum": ["gym", "running", "futsal", "badminton", "active", "casual"] },
+        "budget": { "type": "number" },
+        "language": { "type": "string", "enum": ["id", "en"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "goal", "activity", "budget"]
+    },
+    "Meal": {
+      "title": "Meal",
+      "description": "Individual meal information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["breakfast", "lunch", "dinner", "snack"] },
+        "name": { "type": "string" },
+        "calories": { "type": "number" },
+        "protein": { "type": "number" },
+        "carbs": { "type": "number" },
+        "fats": { "type": "number" },
+        "cost": { "type": "number" },
+        "reason": { "type": "string" },
+        "workoutFuel": { "type": "boolean" }
+      }
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily tracking of nutrition and spending",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "totalSpent": { "type": "number" },
+        "totalCalories": { "type": "number" },
+        "totalProtein": { "type": "number" },
+        "fitScore": { "type": "number" },
+        "meals": { 
+          "type": "array",
+          "items": { "$ref": "Meal" }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile document"
+    },
+    "users/{userId}/dailyLogs/{date}": {
+      "schema": "DailyLog",
+      "description": "Daily nutrition and spending logs"
+    }
+  }
+}
